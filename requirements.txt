@@ -1,0 +1,14 @@
+# Tested on Windows 11 + Python 3.12 with CPU-only PyTorch.
+# For a CUDA build, replace the two torch packages and remove --extra-index-url.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.9.1+cpu
+torchvision==0.24.1+cpu
+setuptools==80.9.0
+numpy==2.3.5
+Pillow==12.3.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+tensorboard==2.20.0
+Flask==3.1.3
+PyYAML==6.0.5
+requests==2.34.2

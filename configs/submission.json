@@ -1,0 +1,14 @@
+{
+  "project_name": "FloraLens 智能花卉识别系统",
+  "subtitle": "基于 PyTorch、ResNet18 与 Flask 的五分类视觉应用",
+  "course_name": "深度学习案例",
+  "class_name": "",
+  "student_name": "",
+  "student_id": "",
+  "teacher": "",
+  "repo_platform": "GitHub",
+  "repo_url": "",
+  "repo_visibility": "公开",
+  "date": "2026年12月",
+  "project_name_for_zip": "FloraLens花卉识别系统"
+}

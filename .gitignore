@@ -1,0 +1,31 @@
+# Virtual environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw downloads and expanded split files (large; regenerate with prepare_data.py)
+data/raw/
+data/splits/
+
+# Per-experiment checkpoints (best_model.pth is kept)
+models/experiments/
+models/_*.pth
+
+# Local scratch output
+tmp/
+*.log
+~$*
+.DS_Store
+videos_work/
+UPLOAD_GUIDE.md
+runs_smoke/
+artifacts/_*
+
+# Large binary demo video is included in the repository for completeness.
+
+# IDE
+.idea/
+.vscode/
