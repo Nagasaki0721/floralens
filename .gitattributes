@@ -1,8 +1,8 @@
 * text=auto eol=lf
 # These evidence files are hashed byte-for-byte; preserve their Windows CRLF bytes.
-models/model_config.json -text
-models/selection_report.json -text
-dataset/dataset_manifest.csv -text
+models/model_config.json -text -eol
+models/selection_report.json -text -eol
+dataset/dataset_manifest.csv -text -eol
 *.pth binary
 *.png binary
 *.jpg binary
