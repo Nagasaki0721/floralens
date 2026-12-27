@@ -1,0 +1,75 @@
+{
+  "dataset": "TensorFlow Flowers (flower_photos)",
+  "source_url": "https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz",
+  "license": "CC-BY 2.0",
+  "license_file": "dataset/licenses/flower_photos_LICENSE.txt",
+  "download_date": "2026-12-27",
+  "archive_sha256": "4c54ace7911aaffe13a365c34f650e71dd5bf1be0a58b464e5a7183e3e595d9c",
+  "archive_bytes": 228813984,
+  "raw_counts_by_class": {
+    "daisy": 633,
+    "dandelion": 898,
+    "roses": 641,
+    "sunflowers": 699,
+    "tulips": 799
+  },
+  "raw_total": 3670,
+  "selected_total": 1000,
+  "selected_per_class": {
+    "daisy": 200,
+    "dandelion": 200,
+    "roses": 200,
+    "sunflowers": 200,
+    "tulips": 200
+  },
+  "split_totals": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "split_by_class": {
+    "daisy": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "dandelion": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "roses": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "sunflowers": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "tulips": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    }
+  },
+  "max_per_class": 200,
+  "seed": 42,
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "invalid_images": [],
+  "duplicate_images": [
+    "sunflowers/15066430311_fb57fa92b0_m.jpg duplicates sunflowers/14889392928_9742aed45b_m.jpg",
+    "sunflowers/15072973261_73e2912ef2_n.jpg duplicates sunflowers/15069459615_7e0fd61914_n.jpg",
+    "tulips/15922772266_1167a06620.jpg duplicates roses/15922772266_1167a06620.jpg"
+  ],
+  "leakage_check": "passed: SHA-256 sets are disjoint across splits",
+  "exif_removed_from_samples": true,
+  "sample_selection": "curated from test split after privacy/legibility review (3 per class)",
+  "sample_count": 15,
+  "sample_contact_sheet": "dataset/samples/contact_sheet.jpg"
+}

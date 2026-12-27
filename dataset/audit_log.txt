@@ -1,0 +1,11 @@
+Dataset audit
+-------------
+Source: https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
+Archive SHA-256: 4c54ace7911aaffe13a365c34f650e71dd5bf1be0a58b464e5a7183e3e595d9c
+Raw images: 3670 ({'daisy': 633, 'dandelion': 898, 'roses': 641, 'sunflowers': 699, 'tulips': 799})
+Invalid/unsupported: 0
+Exact duplicates removed: 3
+Selected: 1000
+Split totals: {'train': 700, 'val': 150, 'test': 150}
+Sample contact sheet: dataset/samples/contact_sheet.jpg
+Leakage check: passed (SHA-256 disjoint across train/val/test)
