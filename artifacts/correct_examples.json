@@ -1,0 +1,32 @@
+[
+  {
+    "image_id": "daisy_0178",
+    "filename": "2480569557_f4e1f0dcb8_n.jpg",
+    "true": "daisy",
+    "confidence": 0.9995410442352295
+  },
+  {
+    "image_id": "dandelion_0184",
+    "filename": "4571681134_b605a61547_n.jpg",
+    "true": "dandelion",
+    "confidence": 0.9823823571205139
+  },
+  {
+    "image_id": "roses_0189",
+    "filename": "145862135_ab710de93c_n.jpg",
+    "true": "roses",
+    "confidence": 0.9981412887573242
+  },
+  {
+    "image_id": "sunflowers_0193",
+    "filename": "5970300143_36b42437de_n.jpg",
+    "true": "sunflowers",
+    "confidence": 0.9989132881164551
+  },
+  {
+    "image_id": "tulips_0173",
+    "filename": "3485767306_6db7bdf536.jpg",
+    "true": "tulips",
+    "confidence": 0.9994819760322571
+  }
+]

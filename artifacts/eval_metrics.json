@@ -1,0 +1,120 @@
+{
+  "label": "e3_resnet18_finetune_lr3e-4",
+  "timestamp": "2026-12-27T16:15:20",
+  "checkpoint": "models\\best_model.pth",
+  "checkpoint_sha256": "c23491ec00ef647df732c22c0567cd87f087f8d8915acf2aaea82848af2caeb2",
+  "checkpoint_bytes": 44795083,
+  "model_name": "FlowerResNet18",
+  "arch": "resnet18",
+  "pretrained": true,
+  "image_size": 224,
+  "num_classes": 5,
+  "total_parameters": 11179077,
+  "test_split": "data/splits/test",
+  "test_size": 150,
+  "class_order": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "device": "cpu",
+  "test_accuracy": 0.926667,
+  "test_macro_precision": 0.926822,
+  "test_macro_recall": 0.926667,
+  "test_macro_f1": 0.926539,
+  "test_top3_accuracy": 0.993333,
+  "per_class": [
+    {
+      "class": "daisy",
+      "label_zh": "雏菊",
+      "precision": 0.9355,
+      "recall": 0.9667,
+      "f1": 0.9508,
+      "support": 30
+    },
+    {
+      "class": "dandelion",
+      "label_zh": "蒲公英",
+      "precision": 0.9655,
+      "recall": 0.9333,
+      "f1": 0.9492,
+      "support": 30
+    },
+    {
+      "class": "roses",
+      "label_zh": "玫瑰",
+      "precision": 0.8966,
+      "recall": 0.8667,
+      "f1": 0.8814,
+      "support": 30
+    },
+    {
+      "class": "sunflowers",
+      "label_zh": "向日葵",
+      "precision": 0.9032,
+      "recall": 0.9333,
+      "f1": 0.918,
+      "support": 30
+    },
+    {
+      "class": "tulips",
+      "label_zh": "郁金香",
+      "precision": 0.9333,
+      "recall": 0.9333,
+      "f1": 0.9333,
+      "support": 30
+    }
+  ],
+  "confusion_matrix": [
+    [
+      29,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      28,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      26,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      2,
+      28,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      28
+    ]
+  ],
+  "latency": {
+    "device": "cpu",
+    "num_images": 30,
+    "repeats": 2,
+    "warmup": 5,
+    "mean_ms": 17.25,
+    "median_ms": 17.21,
+    "p95_ms": 18.12,
+    "note": "batch size=1; preprocessing (resize/center-crop/normalize) + forward; image decode excluded"
+  },
+  "correct_count": 139,
+  "error_count": 11,
+  "predictions_csv": "artifacts\\test_predictions.csv"
+}

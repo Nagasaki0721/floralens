@@ -1,0 +1,16 @@
+﻿{
+  "service_ready": "FlowerResNet18 服务已就绪",
+  "invalid_upload_error": "不支持的文件类型，请选择 JPG、PNG 或 WEBP 图片。",
+  "prediction": {
+    "label": "玫瑰",
+    "latin": "roses",
+    "confidence": "98.5%",
+    "latency": "21.8 ms",
+    "top3_rows": 3
+  },
+  "again_button_prediction_http": [
+    200
+  ],
+  "camera_error": "未检测到可用摄像头，请改用本地上传。",
+  "reset_and_reselect": "acceptance_01_daisy.jpg"
+}

@@ -1,0 +1,13 @@
+{
+  "predictions": [
+    {
+      "image": "D:\\dsh\\work\\flower-vision\\demo_images\\acceptance_03_roses.jpg",
+      "label": "玫瑰",
+      "latin": "roses",
+      "confidence": "98.5%",
+      "latency": "21.5 ms"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": []
+}

@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1:6006/#scalars",
+  "captured_at": "2026-12-27T16:10:24",
+  "files": [
+    "tensorboard_loss.png",
+    "tensorboard_accuracy.png"
+  ],
+  "note": "Loss/Accuracy from runs/e1, e2, e3; smoothing=0; all runs enabled."
+}

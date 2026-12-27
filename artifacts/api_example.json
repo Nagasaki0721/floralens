@@ -1,0 +1,30 @@
+{
+  "care": "需充足日照与定期修剪，开花期注意水肥平衡。",
+  "confidence": 0.984907,
+  "description": "花冠层叠、花瓣舒展，颜色与花型变化丰富。",
+  "device": "cpu",
+  "label_zh": "玫瑰",
+  "latency_ms": 24.53,
+  "model_name": "FlowerResNet18",
+  "model_run": "e3_resnet18_finetune_lr3e-4",
+  "model_version": "1.0.0",
+  "prediction": "roses",
+  "top3": [
+    {
+      "class": "roses",
+      "label_zh": "玫瑰",
+      "score": 0.984907
+    },
+    {
+      "class": "sunflowers",
+      "label_zh": "向日葵",
+      "score": 0.005579
+    },
+    {
+      "class": "tulips",
+      "label_zh": "郁金香",
+      "score": 0.00477
+    }
+  ],
+  "warning": null
+}

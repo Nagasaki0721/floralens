@@ -1,0 +1,47 @@
+[
+  {
+    "image": "acceptance_01_daisy.jpg",
+    "expected": "daisy",
+    "prediction": "daisy",
+    "label_zh": "雏菊",
+    "confidence": 0.97422,
+    "latency_ms": 22.51,
+    "correct": true
+  },
+  {
+    "image": "acceptance_02_dandelion.jpg",
+    "expected": "dandelion",
+    "prediction": "tulips",
+    "label_zh": "郁金香",
+    "confidence": 0.885604,
+    "latency_ms": 17.79,
+    "correct": false
+  },
+  {
+    "image": "acceptance_03_roses.jpg",
+    "expected": "roses",
+    "prediction": "roses",
+    "label_zh": "玫瑰",
+    "confidence": 0.984907,
+    "latency_ms": 17.93,
+    "correct": true
+  },
+  {
+    "image": "acceptance_04_sunflowers.jpg",
+    "expected": "sunflowers",
+    "prediction": "sunflowers",
+    "label_zh": "向日葵",
+    "confidence": 0.962474,
+    "latency_ms": 18.31,
+    "correct": true
+  },
+  {
+    "image": "acceptance_05_tulips.jpg",
+    "expected": "tulips",
+    "prediction": "tulips",
+    "label_zh": "郁金香",
+    "confidence": 0.985261,
+    "latency_ms": 18.24,
+    "correct": true
+  }
+]

@@ -1,0 +1,4 @@
+﻿experiment,run_name,arch,pretrained,freeze_backbone,epochs,image_size,batch_size,learning_rate,total_parameters,best_epoch,best_val_accuracy,best_val_f1,test_accuracy,test_top3_accuracy,test_macro_precision,test_macro_recall,test_macro_f1,duration_seconds
+E1,e1_simplecnn_lr1e-3,simple_cnn,False,False,12,224,32,0.001,422437,10,0.7,0.7056433056433057,0.7,0.96,0.713068,0.7,0.699683,238.66
+E2,e2_resnet18_frozen_lr1e-3,resnet18,True,True,8,224,32,0.001,11179077,7,0.84,0.8397662779935633,0.866667,0.993333,0.869323,0.866667,0.866568,119.0
+E3,e3_resnet18_finetune_lr3e-4,resnet18,True,False,12,224,32,0.0003,11179077,5,0.8933333333333333,0.8935453140465285,0.926667,0.993333,0.926822,0.926667,0.926539,361.18

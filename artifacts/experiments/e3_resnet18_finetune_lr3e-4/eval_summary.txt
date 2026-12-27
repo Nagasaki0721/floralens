@@ -1,0 +1,16 @@
+Label: e3_resnet18_finetune_lr3e-4
+Checkpoint: models\experiments\e3_resnet18_finetune_lr3e-4.pth
+Test size: 150
+Accuracy: 0.9267 (139/150)
+Macro precision: 0.9268
+Macro recall: 0.9267
+Macro F1: 0.9265
+Top-3 accuracy: 0.9933
+Latency (preprocess+forward): n/a ms median
+
+Confusion matrix (rows=true, cols=pred):
+    29    1    0    0    0
+     1   28    0    1    0
+     0    0   26    2    2
+     0    0    2   28    0
+     1    0    1    0   28

@@ -1,0 +1,113 @@
+{
+  "label": "e1_simplecnn_lr1e-3",
+  "timestamp": "2026-12-27T16:06:31",
+  "checkpoint": "models\\experiments\\e1_simplecnn_lr1e-3.pth",
+  "checkpoint_sha256": "9fcf9ec2335b2c5cb1056ed3cb1c6929f711dcffdf7701a2c34b5f241bec661f",
+  "checkpoint_bytes": 1702823,
+  "model_name": "SimpleFlowerCNN",
+  "arch": "simple_cnn",
+  "pretrained": false,
+  "image_size": 224,
+  "num_classes": 5,
+  "total_parameters": 422437,
+  "test_split": "data/splits/test",
+  "test_size": 150,
+  "class_order": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "device": "cpu",
+  "test_accuracy": 0.7,
+  "test_macro_precision": 0.713068,
+  "test_macro_recall": 0.7,
+  "test_macro_f1": 0.699683,
+  "test_top3_accuracy": 0.96,
+  "per_class": [
+    {
+      "class": "daisy",
+      "label_zh": "雏菊",
+      "precision": 0.88,
+      "recall": 0.7333,
+      "f1": 0.8,
+      "support": 30
+    },
+    {
+      "class": "dandelion",
+      "label_zh": "蒲公英",
+      "precision": 0.6047,
+      "recall": 0.8667,
+      "f1": 0.7123,
+      "support": 30
+    },
+    {
+      "class": "roses",
+      "label_zh": "玫瑰",
+      "precision": 0.6296,
+      "recall": 0.5667,
+      "f1": 0.5965,
+      "support": 30
+    },
+    {
+      "class": "sunflowers",
+      "label_zh": "向日葵",
+      "precision": 0.8214,
+      "recall": 0.7667,
+      "f1": 0.7931,
+      "support": 30
+    },
+    {
+      "class": "tulips",
+      "label_zh": "郁金香",
+      "precision": 0.6296,
+      "recall": 0.5667,
+      "f1": 0.5965,
+      "support": 30
+    }
+  ],
+  "confusion_matrix": [
+    [
+      22,
+      5,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      26,
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      4,
+      17,
+      1,
+      7
+    ],
+    [
+      1,
+      4,
+      0,
+      23,
+      2
+    ],
+    [
+      0,
+      4,
+      8,
+      1,
+      17
+    ]
+  ],
+  "latency": {
+    "skipped": true
+  },
+  "correct_count": 105,
+  "error_count": 45,
+  "predictions_csv": "artifacts\\experiments\\e1_simplecnn_lr1e-3\\test_predictions.csv"
+}

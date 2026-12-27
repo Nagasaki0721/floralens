@@ -1,0 +1,16 @@
+Label: e1_simplecnn_lr1e-3
+Checkpoint: models\experiments\e1_simplecnn_lr1e-3.pth
+Test size: 150
+Accuracy: 0.7000 (105/150)
+Macro precision: 0.7131
+Macro recall: 0.7000
+Macro F1: 0.6997
+Top-3 accuracy: 0.9600
+Latency (preprocess+forward): n/a ms median
+
+Confusion matrix (rows=true, cols=pred):
+    22    5    1    1    1
+     1   26    1    2    0
+     1    4   17    1    7
+     1    4    0   23    2
+     0    4    8    1   17

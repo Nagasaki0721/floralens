@@ -1,0 +1,6 @@
+﻿class,label_zh,precision,recall,f1,support
+daisy,雏菊,0.871,0.9,0.8852,30
+dandelion,蒲公英,0.8235,0.9333,0.875,30
+roses,玫瑰,0.8929,0.8333,0.8621,30
+sunflowers,向日葵,0.9259,0.8333,0.8772,30
+tulips,郁金香,0.8333,0.8333,0.8333,30
