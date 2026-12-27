@@ -1,0 +1,145 @@
+{
+  "config": {
+    "name": "e2_resnet18_frozen_lr1e-3",
+    "arch": "resnet18",
+    "pretrained": true,
+    "num_classes": 5,
+    "image_size": 224,
+    "epochs": 8,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "min_lr": 1e-06,
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "label_smoothing": 0.05,
+    "dropout": 0.3,
+    "freeze_backbone": true,
+    "workers": 4,
+    "threads": 8,
+    "seed": 42,
+    "run_name": "e2_resnet18_frozen_lr1e-3",
+    "output": "models/experiments/e2_resnet18_frozen_lr1e-3.pth",
+    "resolved_device": "cpu",
+    "class_order": [
+      "daisy",
+      "dandelion",
+      "roses",
+      "sunflowers",
+      "tulips"
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "trainable_parameters": 2565,
+    "total_parameters": 11179077,
+    "torch_version": "2.9.1+cpu",
+    "torchvision_version": "0.24.1+cpu",
+    "python_version": "3.12.14",
+    "platform": "win32",
+    "created_at": "2026-12-27T15:57:53"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.001,
+      "train_loss": 1.4771660886492048,
+      "val_loss": 1.1005661217371623,
+      "train_accuracy": 0.38,
+      "val_accuracy": 0.6733333333333333,
+      "train_f1": 0.3817406395738282,
+      "val_f1": 0.6744422323838755,
+      "elapsed_seconds": 39.38033986091614
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.0009619778264893878,
+      "train_loss": 1.0243947768211366,
+      "val_loss": 0.8432030669848124,
+      "train_accuracy": 0.6885714285714286,
+      "val_accuracy": 0.7666666666666667,
+      "train_f1": 0.6881592729433919,
+      "val_f1": 0.7652064482924643,
+      "elapsed_seconds": 11.564686059951782
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0008536998372026805,
+      "train_loss": 0.8442516139575413,
+      "val_loss": 0.7587679473559061,
+      "train_accuracy": 0.7871428571428571,
+      "val_accuracy": 0.7933333333333333,
+      "train_f1": 0.7871789474680249,
+      "val_f1": 0.7919325573272159,
+      "elapsed_seconds": 11.285554647445679
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0006916503744663625,
+      "train_loss": 0.7803441323552813,
+      "val_loss": 0.7197581521670023,
+      "train_accuracy": 0.7628571428571429,
+      "val_accuracy": 0.8133333333333334,
+      "train_f1": 0.7631801419084183,
+      "val_f1": 0.8129490147656531,
+      "elapsed_seconds": 11.484516143798828
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0005005000000000001,
+      "train_loss": 0.7169287078721183,
+      "val_loss": 0.6895040090878805,
+      "train_accuracy": 0.8157142857142857,
+      "val_accuracy": 0.8133333333333334,
+      "train_f1": 0.815405862223324,
+      "val_f1": 0.8140649053463699,
+      "elapsed_seconds": 11.239578485488892
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.00030934962553363774,
+      "train_loss": 0.7045045403071812,
+      "val_loss": 0.6728377079963684,
+      "train_accuracy": 0.8057142857142857,
+      "val_accuracy": 0.8333333333333334,
+      "train_f1": 0.8058358992127396,
+      "val_f1": 0.833368595098084,
+      "elapsed_seconds": 11.159211158752441
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00014730016279731955,
+      "train_loss": 0.6998855832644871,
+      "val_loss": 0.6660899647076924,
+      "train_accuracy": 0.8228571428571428,
+      "val_accuracy": 0.84,
+      "train_f1": 0.8230132043606062,
+      "val_f1": 0.8397662779935633,
+      "elapsed_seconds": 11.075066328048706
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 3.902217351061228e-05,
+      "train_loss": 0.6834169173240662,
+      "val_loss": 0.664120462735494,
+      "train_accuracy": 0.8242857142857143,
+      "val_accuracy": 0.8333333333333334,
+      "train_f1": 0.8241218099426378,
+      "val_f1": 0.8330880312451822,
+      "elapsed_seconds": 11.562654495239258
+    }
+  ],
+  "duration_seconds": 119.0,
+  "best_epoch": 7,
+  "best_val_f1": 0.8397662779935633,
+  "best_val_accuracy": 0.84,
+  "best_checkpoint": "D:\\dsh\\work\\flower-vision\\models\\experiments\\e2_resnet18_frozen_lr1e-3.pth",
+  "finished_at": "2026-12-27T15:59:52"
+}

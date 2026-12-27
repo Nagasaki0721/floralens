@@ -1,0 +1,42 @@
+{
+  "selected_run": "e3_resnet18_finetune_lr3e-4",
+  "selection_metric": "best validation macro-F1 (tie-break: validation accuracy)",
+  "runs": [
+    {
+      "run_name": "e1_simplecnn_lr1e-3",
+      "arch": "simple_cnn",
+      "pretrained": false,
+      "freeze_backbone": false,
+      "learning_rate": 0.001,
+      "epochs": 12,
+      "best_epoch": 10,
+      "best_val_f1": 0.7056433056433057,
+      "best_val_accuracy": 0.7,
+      "duration_seconds": 238.66
+    },
+    {
+      "run_name": "e2_resnet18_frozen_lr1e-3",
+      "arch": "resnet18",
+      "pretrained": true,
+      "freeze_backbone": true,
+      "learning_rate": 0.001,
+      "epochs": 8,
+      "best_epoch": 7,
+      "best_val_f1": 0.8397662779935633,
+      "best_val_accuracy": 0.84,
+      "duration_seconds": 119.0
+    },
+    {
+      "run_name": "e3_resnet18_finetune_lr3e-4",
+      "arch": "resnet18",
+      "pretrained": true,
+      "freeze_backbone": false,
+      "learning_rate": 0.0003,
+      "epochs": 12,
+      "best_epoch": 5,
+      "best_val_f1": 0.8935453140465285,
+      "best_val_accuracy": 0.8933333333333333,
+      "duration_seconds": 361.18
+    }
+  ]
+}

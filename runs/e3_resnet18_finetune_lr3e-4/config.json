@@ -1,0 +1,47 @@
+{
+  "name": "e3_resnet18_finetune_lr3e-4",
+  "arch": "resnet18",
+  "pretrained": true,
+  "num_classes": 5,
+  "image_size": 224,
+  "epochs": 12,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "min_lr": 1e-06,
+  "optimizer": "adamw",
+  "scheduler": "cosine",
+  "label_smoothing": 0.05,
+  "dropout": 0.3,
+  "freeze_backbone": false,
+  "workers": 4,
+  "threads": 8,
+  "seed": 42,
+  "run_name": "e3_resnet18_finetune_lr3e-4",
+  "output": "models/experiments/e3_resnet18_finetune_lr3e-4.pth",
+  "resolved_device": "cpu",
+  "class_order": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "trainable_parameters": 11179077,
+  "total_parameters": 11179077,
+  "torch_version": "2.9.1+cpu",
+  "torchvision_version": "0.24.1+cpu",
+  "python_version": "3.12.14",
+  "platform": "win32",
+  "created_at": "2026-12-27T15:59:57"
+}
