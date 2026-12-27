@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="基于 PyTorch ResNet18 的五类花卉图像识别系统，支持上传图片与摄像头实时推理。">
+  <title>FloraLens · 智能花卉识别</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient--left" aria-hidden="true"></div>
+  <div class="ambient ambient--right" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="FloraLens 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M16 29V14"/>
+            <path d="M16 21c-5.2-.2-8.7-2.6-9.6-6.8 4.3-.5 7.9 1.8 9.6 6.8Z"/>
+            <path d="M16 17.6c.8-4.7 3.7-7.3 8.4-7.7-.1 4.5-3 7.5-8.4 7.7Z"/>
+            <circle cx="16" cy="9.2" r="2.6"/>
+            <path d="M16 3.9c1.9 1.9 1.9 4.1 0 6-1.9-1.9-1.9-4.1 0-6Z"/>
+            <path d="M22.4 6.7c.3 2.7-1.1 4.6-3.9 5.2-.5-2.8.9-4.7 3.9-5.2Z"/>
+            <path d="M9.6 6.7c3 .5 4.4 2.4 3.9 5.2-2.8-.6-4.2-2.5-3.9-5.2Z"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>FloraLens</strong>
+        <small>花卉视觉识别</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <span class="header-tag">课程项目 · PyTorch</span>
+      <div class="service-pill service-pill--pending" id="headerStatus" aria-live="polite">
+        <span class="service-dot"></span>
+        <span id="headerStatusText">正在连接模型服务…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">IMAGE CLASSIFICATION · 2026</p>
+        <h1>识花，也读懂<br><em>它的名字</em></h1>
+        <p class="hero-lead">
+          上传一张花朵照片，让本地训练的 PyTorch 模型实时给出类别、置信度与 Top-3 概率。
+          五类真实花卉，一条可复现的数据与训练链路。
+        </p>
+        <div class="hero-facts" aria-label="项目概况">
+          <div class="hero-fact">
+            <strong id="factClasses">5</strong>
+            <span>类花卉</span>
+          </div>
+          <div class="hero-fact">
+            <strong id="factImages">1,000</strong>
+            <span>张真实图像</span>
+          </div>
+          <div class="hero-fact">
+            <strong id="factExperiments">3</strong>
+            <span>组对照实验</span>
+          </div>
+        </div>
+        <div class="hero-note">
+          <span class="mini-leaf" aria-hidden="true"></span>
+          模型权重 <code>models/best_model.pth</code> · 由 <code>Flask</code> 在本机实时加载
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="真实花卉样例">
+        <div class="hero-frame">
+          <img src="/static/samples/hero_flower.jpg" alt="真实花卉数据样例">
+          <div class="frame-label">
+            <span>REAL DATA</span>
+            <small>测试集样例 · CC-BY 2.0</small>
+          </div>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span>PyTorch</span>
+          <i></i>
+          <span>ResNet18</span>
+          <i></i>
+          <span>5 classes</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="花卉识别工作区">
+      <article class="panel upload-panel">
+        <div class="panel-head">
+          <span class="step-index">01</span>
+          <div>
+            <h2>选择一张花朵照片</h2>
+            <p>上传、拖拽，或打开摄像头拍摄</p>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择或拖拽图片">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="drop-empty" id="dropEmpty">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M24 32V13m0 0-7 7m7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 31v4.5A4.5 4.5 0 0 0 14.5 40h19a4.5 4.5 0 0 0 4.5-4.5V31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <strong>把照片拖到这里</strong>
+            <span>或点击选择图片</span>
+            <small>支持 JPG / PNG / WEBP，单张不超过 8 MB</small>
+          </div>
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <img id="previewImage" alt="待识别图片预览">
+            <div class="preview-overlay">
+              <div class="preview-meta">
+                <strong id="previewName"></strong>
+                <span id="previewSize"></span>
+              </div>
+              <button type="button" class="ghost-button ghost-button--light" id="changeImageBtn">更换图片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-message form-message--error" id="uploadError" role="alert" hidden></div>
+
+        <div class="action-row">
+          <button type="button" class="primary-button" id="predictBtn" disabled>
+            <span class="button-label">开始识别</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="action-hint" id="actionHint">先选择一张图片，模型会实时推理</span>
+        </div>
+
+        <div class="camera-block">
+          <div class="camera-bar">
+            <button type="button" class="text-button" id="cameraBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.1-1.6h5.4L15.8 6h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              使用摄像头拍摄
+            </button>
+          </div>
+          <div class="camera-panel" id="cameraPanel" hidden>
+            <div class="camera-view">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+            </div>
+            <div class="camera-actions">
+              <button type="button" class="primary-button primary-button--small" id="captureBtn">拍摄并识别</button>
+              <button type="button" class="text-button" id="closeCameraBtn">关闭摄像头</button>
+            </div>
+          </div>
+          <p class="form-message" id="cameraError" hidden role="alert"></p>
+        </div>
+
+        <div class="sample-block">
+          <div class="sample-head">
+            <span>没有合适的照片？试试测试集样例</span>
+            <small>点击后仍会调用模型实时推理</small>
+          </div>
+          <div class="sample-strip" id="sampleStrip"></div>
+        </div>
+      </article>
+
+      <article class="panel result-panel">
+        <div class="panel-head">
+          <span class="step-index">02</span>
+          <div>
+            <h2>识别结果</h2>
+            <p>Top-1、置信度、Top-3 与推理耗时</p>
+          </div>
+          <span class="model-badge" id="modelBadge">模型加载中</span>
+        </div>
+
+        <div class="result-empty" id="resultEmpty">
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 180 170">
+              <circle cx="90" cy="85" r="72" fill="#f0f2e6"/>
+              <circle cx="90" cy="85" r="57" fill="none" stroke="#b8c7a2" stroke-dasharray="3 7"/>
+              <g transform="translate(90 87)">
+                <g fill="#fffdf8" stroke="#3d6a4b" stroke-width="2.2">
+                  <ellipse rx="17" ry="31" transform="rotate(0) translate(0 -31)"/>
+                  <ellipse rx="17" ry="31" transform="rotate(60) translate(0 -31)"/>
+                  <ellipse rx="17" ry="31" transform="rotate(120) translate(0 -31)"/>
+                  <ellipse rx="17" ry="31" transform="rotate(180) translate(0 -31)"/>
+                  <ellipse rx="17" ry="31" transform="rotate(240) translate(0 -31)"/>
+                  <ellipse rx="17" ry="31" transform="rotate(300) translate(0 -31)"/>
+                </g>
+                <circle r="19" fill="#e8bb5d" stroke="#c4912e" stroke-width="2"/>
+                <path d="M0 19v46" fill="none" stroke="#3d6a4b" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M0 49c-15-1-24-8-27-20 13-1 23 5 27 20Z" fill="#93ad77" stroke="#3d6a4b" stroke-width="1.6"/>
+                <path d="M0 59c18-1 29-8 33-22-15-1-27 6-33 22Z" fill="#a8bf8a" stroke="#3d6a4b" stroke-width="1.6"/>
+              </g>
+            </svg>
+          </div>
+          <h3>等待一张花朵照片</h3>
+          <p>上传或拍摄照片后，这里会显示当前模型的实时预测结果。</p>
+        </div>
+
+        <div class="result-loading" id="resultLoading" hidden aria-live="polite">
+          <div class="flower-loader" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <h3>正在分析花瓣纹理</h3>
+          <p>调用 <code>best_model.pth</code> 进行前向推理…</p>
+        </div>
+
+        <div class="result-error" id="resultError" hidden role="alert">
+          <span class="error-symbol" aria-hidden="true">!</span>
+          <h3>这次没有识别成功</h3>
+          <p id="resultErrorText"></p>
+          <button type="button" class="ghost-button" id="retryBtn">重新尝试</button>
+        </div>
+
+        <div class="result-success" id="resultSuccess" hidden aria-live="polite">
+          <div class="result-top">
+            <div class="result-name">
+              <p class="result-kicker">TOP-1 · 最可能的花种</p>
+              <h3 id="predictionZh"></h3>
+              <p class="latin-name" id="predictionEn"></p>
+              <p class="result-description" id="predictionDesc"></p>
+            </div>
+            <div class="confidence-ring" id="confidenceRing">
+              <div class="confidence-inner">
+                <strong id="confidenceValue"></strong>
+                <small>置信度</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="warning-box" id="warningBox" hidden>
+            <span aria-hidden="true">!</span>
+            <p id="warningText"></p>
+          </div>
+
+          <div class="top3-block">
+            <div class="section-label">
+              <h4>Top-3 概率</h4>
+              <span>模型输出经 Softmax 归一化</span>
+            </div>
+            <div class="top3-list" id="top3List"></div>
+          </div>
+
+          <div class="result-meta">
+            <div>
+              <span>推理耗时</span>
+              <strong id="latencyValue">—</strong>
+            </div>
+            <div>
+              <span>模型版本</span>
+              <strong id="modelVersionValue">—</strong>
+            </div>
+            <div>
+              <span>输入尺寸</span>
+              <strong id="inputSizeValue">—</strong>
+            </div>
+          </div>
+
+          <p class="result-care" id="careText"></p>
+
+          <div class="result-actions">
+            <button type="button" class="primary-button" id="tryAgainBtn">
+              <span class="button-label">再次预测</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.3 7.1A6.2 6.2 0 1 0 16 12m-.7-4.9V3.4m0 3.7h-3.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="ghost-button" id="resetBtn">重新选择</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="info-grid" aria-label="项目与模型说明">
+      <article class="info-card">
+        <span class="info-label">MODEL</span>
+        <h3>本地真实推理</h3>
+        <p>页面不包含写死的预测结果。每张图片都会通过 <code>POST /predict</code> 发送到 Flask，由保存的 PyTorch 权重计算。</p>
+        <div class="info-list">
+          <div><span>网络结构</span><strong id="infoArch">—</strong></div>
+          <div><span>参数量</span><strong id="infoParams">—</strong></div>
+          <div><span>输入尺寸</span><strong id="infoInput">—</strong></div>
+        </div>
+      </article>
+      <article class="info-card info-card--accent">
+        <span class="info-label">CLASSES</span>
+        <h3>五种可识别花卉</h3>
+        <p>类别顺序在训练、评估与部署阶段保持一致，避免标签映射错位。</p>
+        <div class="class-chips" id="classChips"></div>
+        <div class="class-disclaimer">超出这五类的植物可能被强行归入最接近的类别，请结合置信度谨慎判断。</div>
+      </article>
+      <article class="info-card">
+        <span class="info-label">DATASET</span>
+        <h3>真实数据与可复现划分</h3>
+        <p>TensorFlow Flowers 五类公开照片，逐图作者见许可文件。本项目按类别抽样并划分训练、验证、测试集。</p>
+        <div class="info-list">
+          <div><span>本课程样本</span><strong id="infoDatasetCount">—</strong></div>
+          <div><span>License</span><strong id="infoLicense">CC-BY 2.0</strong></div>
+        </div>
+        <a class="source-link" href="https://www.tensorflow.org/datasets/catalog/tf_flowers" target="_blank" rel="noreferrer">
+          查看数据集说明
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8m0-8-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+    </section>
+
+    <section class="evidence-note">
+      <div class="evidence-line"></div>
+      <p>
+        <span class="evidence-dot"></span>
+        可复现证据：<code>runs/</code> 中保留 3 组 TensorBoard 日志，<code>models/best_model.pth</code> 为最终权重，
+        <code>artifacts/</code> 中保存测试指标与混淆矩阵。详细步骤见 <code>README.md</code>。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>FloraLens</strong>
+      <span>基于 PyTorch 的多分类花卉识别课程项目</span>
+    </div>
+    <div class="footer-right">
+      <span>真实数据 · 真实训练 · 实时推理</span>
+      <span>© <span id="year"></span> 课程项目</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/script.js" defer></script>
+</body>
+</html>
