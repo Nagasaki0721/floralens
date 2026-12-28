@@ -1,5 +1,3 @@
 平台：GitHub
-项目地址：https://github.com/<YOUR_GITHUB_USERNAME>/floralens
+项目地址：https://github.com/Nagasaki0721/floralens
 仓库可见性：公开
-
-填写说明：请先创建公开仓库并推送本地完整 Git 历史，然后把真实地址替换到本文件、README.md 顶部、configs/submission.json 与报告封面/第 14 节。提交前在浏览器中确认该链接可以直接打开。

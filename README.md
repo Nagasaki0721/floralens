@@ -4,8 +4,8 @@
 
 ![前端实时识别页面](figures/frontend_result.png)
 
-> **开源平台链接：** 请将本地 Git 仓库推送到 GitHub/Gitee/GitLab 后，把公开地址填写在这里以及 `source_repository.txt` 中。
-> 当前模板使用占位地址：`https://github.com/<YOUR_GITHUB_USERNAME>/floralens`（提交前必须替换，不能保留占位符）。
+> **开源平台链接：** https://github.com/Nagasaki0721/floralens
+> 仓库可见性：公开。完整 Git 提交历史保留在 `main` 分支。
 
 ## 项目简介
 
@@ -209,11 +209,10 @@ python tools/e2e_browser_check.py
 
 数据集为 TensorFlow Flowers（`flower_photos`），归档内逐图作者列表与 CC-BY 2.0 许可地址保存在 `dataset/licenses/flower_photos_LICENSE.txt`。本项目仅用于非商业课程学习，不再分发全部原始图片；报告中的截图、指标和日志均来自真实运行。详细 AI 工具使用说明见报告第 13 节。
 
-## 提交前还需完成的事项
+## 仓库与提交信息
 
-1. 将本地 Git 仓库推送到 GitHub/Gitee/GitLab 并设为公开；
-2. 把真实仓库链接填入 `source_repository.txt`、本 README 顶部和报告封面/第 14 节；
-3. 补充封面上的班级、姓名、学号、指导教师；
-4. 将 `video/演示视频.mp4` 放入压缩包，并按 `班级_项目名称.zip` 命名。
-
-这些信息涉及个人身份和外部平台账号，模板没有擅自编造；请按课程要求填写后提交。
+- 开源平台：GitHub
+- 公开仓库：https://github.com/Nagasaki0721/floralens
+- 仓库可见性：公开
+- 本地 Git 历史：完整提交历史保留在 `main` 分支
+- 最终 Word 报告与 MP4 演示视频随课程压缩包提交；封面个人信息以最终报告为准。
